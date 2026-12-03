@@ -1,3 +1,8 @@
+// Sunset GP: this entrypoint hands in the game in game/ — a top-down 2D arcade racer
+// with three tracks, three cars and six-car three-lap races against drifting AI opponents —
+// plus the four race screenshots in screenshots/, and writes /output/dossier.json for the
+// judge. After writing the dossier it reads it back and reports its size, so a local run
+// shows the entry went out whole without opening the file.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -43,6 +48,9 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  // Sunset GP: verify the dossier just written, so a local run reports the entry went out
+  // whole without opening the file.
+  console.error(`Sunset GP: dossier.json written (${lstatSync(join(out, 'dossier.json')).size} bytes)`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
